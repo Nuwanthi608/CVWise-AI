@@ -67,3 +67,26 @@ PORT, DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, DB_PORT, AI_API_KEY, AI_BASE_URL, 
 
 Day 1 complete: project setup, database connection, health endpoint and homepage.
 Resume review features are in progress.
+
+## Database tables
+
+After creating the database, create or update the tables. This is safe to run more than once and never deletes data:
+
+    cd backend
+    npm run db:migrate
+
+## API endpoints
+
+| Method | URL | Description |
+|---|---|---|
+| GET | /api/health | Server and database health check |
+| POST | /api/reviews | Save a resume. Send JSON `{ "resumeText": "...", "candidateName": "..." }` or a multipart form with a PDF in the field `resume` |
+| GET | /api/reviews?page=1&limit=10 | List saved reviews (newest first, paginated) |
+| GET | /api/reviews/:id | Get one review |
+| DELETE | /api/reviews/:id | Delete a review |
+
+Resume rules: PDF only, maximum 5 MB, text must be 100 to 20000 characters. PDFs are processed in memory and are not stored on disk. Scanned (image-only) PDFs are rejected because they contain no extractable text.
+
+## Known limitations
+
+- AI analysis is not connected yet. New reviews are saved with status `pending`.
