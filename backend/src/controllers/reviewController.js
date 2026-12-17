@@ -1,5 +1,6 @@
 const reviewService = require("../services/reviewService");
 const { extractTextFromPdf } = require("../services/pdfService");
+const { analyzeResume } = require("../services/aiService");
 const asyncHandler = require("../utils/asyncHandler");
 const AppError = require("../utils/AppError");
 const { cleanText } = require("../utils/text");
@@ -46,16 +47,20 @@ const createReview = asyncHandler(async (req, res) => {
     throw new AppError(`Resume text is too long. The maximum is ${MAX_LENGTH} characters.`, 400);
   }
 
+  // Real AI analysis. If this fails, nothing is saved and the user sees a clear error.
+  const analysis = await analyzeResume(resumeText);
+
   const review = await reviewService.createReview({
     candidateName,
     sourceType,
     originalFilename,
-    resumeText
+    resumeText,
+    analysis
   });
 
   res.status(201).json({
     success: true,
-    message: "Resume saved. AI analysis has not been run yet.",
+    message: "Resume reviewed and saved.",
     review
   });
 });

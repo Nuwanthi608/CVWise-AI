@@ -9,13 +9,29 @@ async function getReviewById(id) {
   return rows[0];
 }
 
-// Saves the resume. AI analysis columns stay NULL until Day 3.
-async function createReview({ candidateName, sourceType, originalFilename, resumeText }) {
+// Saves the resume together with the AI analysis in one insert.
+async function createReview({ candidateName, sourceType, originalFilename, resumeText, analysis }) {
   const [result] = await pool.query(
     `INSERT INTO resume_reviews
-       (candidate_name, source_type, original_filename, resume_text, status)
-     VALUES (?, ?, ?, ?, 'pending')`,
-    [candidateName || null, sourceType, originalFilename || null, resumeText]
+       (candidate_name, source_type, original_filename, status, resume_text,
+        summary, skills, experience, qualifications, strengths, improvements,
+        score, score_explanation, model_used)
+     VALUES (?, ?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      candidateName || null,
+      sourceType,
+      originalFilename || null,
+      resumeText,
+      analysis.summary,
+      JSON.stringify(analysis.skills),
+      analysis.experience,
+      JSON.stringify(analysis.qualifications),
+      JSON.stringify(analysis.strengths),
+      JSON.stringify(analysis.improvements),
+      analysis.score,
+      analysis.scoreExplanation,
+      analysis.model
+    ]
   );
   return getReviewById(result.insertId);
 }
