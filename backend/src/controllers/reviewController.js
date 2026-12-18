@@ -50,8 +50,8 @@ const createReview = asyncHandler(async (req, res) => {
   // Real AI analysis. If this fails, nothing is saved and the user sees a clear error.
   const analysis = await analyzeResume(resumeText);
 
-  const review = await reviewService.createReview({
-    candidateName,
+   const review = await reviewService.createReview({
+    candidateName: candidateName || analysis.candidateName,
     sourceType,
     originalFilename,
     resumeText,

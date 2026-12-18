@@ -14,10 +14,13 @@ const CREATE_TABLE = `
     resume_text LONGTEXT NOT NULL,
     summary TEXT NULL,
     skills JSON NULL,
+    soft_skills JSON NULL,
     experience TEXT NULL,
     qualifications JSON NULL,
     strengths JSON NULL,
+    weaknesses JSON NULL,
     improvements JSON NULL,
+    recommended_skills JSON NULL,
     score INT NULL,
     score_explanation TEXT NULL,
     model_used VARCHAR(100) NULL,
@@ -32,6 +35,9 @@ const NEW_COLUMNS = [
   { name: "original_filename", ddl: "VARCHAR(255) NULL AFTER source_type" },
   { name: "status", ddl: "ENUM('pending','completed','failed') NOT NULL DEFAULT 'pending' AFTER original_filename" },
   { name: "summary", ddl: "TEXT NULL AFTER resume_text" },
+  { name: "soft_skills", ddl: "JSON NULL AFTER skills" },
+  { name: "weaknesses", ddl: "JSON NULL AFTER strengths" },
+  { name: "recommended_skills", ddl: "JSON NULL AFTER improvements" },
   { name: "model_used", ddl: "VARCHAR(100) NULL AFTER score_explanation" }
 ];
 

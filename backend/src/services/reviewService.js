@@ -14,9 +14,9 @@ async function createReview({ candidateName, sourceType, originalFilename, resum
   const [result] = await pool.query(
     `INSERT INTO resume_reviews
        (candidate_name, source_type, original_filename, status, resume_text,
-        summary, skills, experience, qualifications, strengths, improvements,
-        score, score_explanation, model_used)
-     VALUES (?, ?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        summary, skills, soft_skills, experience, qualifications, strengths,
+        weaknesses, improvements, recommended_skills, score, score_explanation, model_used)
+     VALUES (?, ?, ?, 'completed', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       candidateName || null,
       sourceType,
@@ -24,10 +24,13 @@ async function createReview({ candidateName, sourceType, originalFilename, resum
       resumeText,
       analysis.summary,
       JSON.stringify(analysis.skills),
+      JSON.stringify(analysis.softSkills),
       analysis.experience,
       JSON.stringify(analysis.qualifications),
       JSON.stringify(analysis.strengths),
+      JSON.stringify(analysis.weaknesses),
       JSON.stringify(analysis.improvements),
+      JSON.stringify(analysis.recommendedSkills),
       analysis.score,
       analysis.scoreExplanation,
       analysis.model

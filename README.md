@@ -89,4 +89,8 @@ Resume rules: PDF only, maximum 5 MB, text must be 100 to 20000 characters. PDFs
 
 ## Known limitations
 
-- AI analysis is not connected yet. New reviews are saved with status `pending`.
+- Every review calls the AI service, which uses part of a limited usage quota. Submissions are limited to 5 per minute per client.
+- The AI model is a reasoning model, so a review can take 20 to 90 seconds.
+- Scanned (image-only) PDFs are rejected because they contain no extractable text.
+- Only text-based resumes up to 20000 characters and PDFs up to 5 MB are accepted.
+
