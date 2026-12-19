@@ -1,0 +1,101 @@
+/* Scoped with the cw- prefix so it will not clash with your existing CSS */
+.cw-auth-wrap {
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px;
+}
+.cw-auth-card {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 16px;
+  padding: 34px 30px;
+  background: #111a2e;
+  border: 1px solid #1f2b47;
+  border-radius: 20px;
+  color: #e8edf7;
+  box-shadow: 0 30px 80px -40px rgba(59, 130, 246, 0.6);
+}
+.cw-auth-card h1 {
+  font-size: 1.7rem;
+  margin: 0;
+}
+.cw-sub {
+  color: #94a3c0;
+  margin: -8px 0 0;
+}
+.cw-auth-card label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #94a3c0;
+}
+.cw-auth-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #1f2b47;
+  background: #070b14;
+  color: #e8edf7;
+  font: inherit;
+  outline: none;
+}
+.cw-auth-card input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+.cw-pw {
+  position: relative;
+}
+.cw-pw button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #60a5fa;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cw-btn {
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cw-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.cw-err {
+  color: #f43f5e;
+  font-size: 0.8rem;
+}
+.cw-alert {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fda4af;
+  font-size: 0.9rem;
+}
+.cw-switch {
+  text-align: center;
+  color: #94a3c0;
+  font-size: 0.92rem;
+  margin: 0;
+}
+.cw-switch a {
+  color: #60a5fa;
+  font-weight: 600;
+}

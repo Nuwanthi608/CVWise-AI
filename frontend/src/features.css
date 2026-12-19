@@ -1,0 +1,239 @@
+/* ============ Compare: checkbox + bar in History ============ */
+.cmp-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  color: #bccbe6;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+.cmp-pick input {
+  width: 18px;
+  height: 18px;
+  accent-color: #60a5fa;
+  cursor: pointer;
+}
+.cmp-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #1e3a8a;
+  border-radius: 14px;
+  background: #08122a;
+  color: #bccbe6;
+  font-size: 0.95rem;
+}
+.cmp-bar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============ Compare page ============ */
+.cmp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.cmp-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.cmp-head h2 {
+  margin: 4px 0;
+}
+.cmp-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8fa3c7;
+}
+.cmp-delta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+.cmp-delta strong {
+  font-size: 1.5rem;
+}
+.cmp-delta p {
+  margin: 2px 0 0;
+}
+.cmp-delta.up strong {
+  color: #60a5fa;
+}
+.cmp-delta.down strong {
+  color: #f87171;
+}
+.cmp-delta.same strong {
+  color: #fbbf24;
+}
+.cmp-section {
+  margin-top: 20px;
+}
+.cmp-diff {
+  display: grid;
+  gap: 16px;
+}
+.cmp-diff h4,
+.cmp-label {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #8fa3c7;
+}
+.tags li.cmp-new {
+  border-color: #60a5fa;
+  color: #60a5fa;
+}
+.tags li.cmp-lost {
+  border-color: #fbbf24;
+  color: #fbbf24;
+  text-decoration: line-through;
+}
+
+/* ============ Score trend chart (Dashboard) ============ */
+.trend-card {
+  margin-top: 20px;
+}
+.trend-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 8px;
+  color: #8fa3c7;
+  font-size: 0.92rem;
+}
+.trend-meta strong {
+  color: #e8f0ff;
+}
+.trend-change.up {
+  color: #60a5fa;
+}
+.trend-change.down {
+  color: #f87171;
+}
+.trend-change.same {
+  color: #fbbf24;
+}
+.trend-scroll {
+  overflow-x: auto;
+}
+.trend-svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+.trend-empty {
+  margin: 0;
+  color: #8fa3c7;
+}
+
+/* ============ Score breakdown bars ============ */
+.bd-list { display: grid; gap: 16px; }
+.bd-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; color: #bccbe6; font-size: 0.93rem; }
+.bd-top strong { color: #e8f0ff; font-size: 1rem; }
+.bd-top small { color: #74839f; font-weight: 600; font-size: 0.8rem; }
+.bd-track { height: 12px; border-radius: 99px; background: #14223f; overflow: hidden; }
+.bd-fill { height: 100%; border-radius: 99px; transition: width 0.6s ease; }
+.bd-fill.high { background: #60a5fa; }
+.bd-fill.mid { background: #a78bfa; }
+.bd-fill.low { background: #fbbf24; }
+
+/* ============ Job match ============ */
+.jm { display: grid; gap: 22px; }
+.jm-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.jm-top-main { flex: 1; min-width: 240px; display: grid; gap: 8px; }
+.jm-donut { position: relative; flex-shrink: 0; }
+.jm-track { stroke: #14223f; }
+.jm-value { transition: stroke-dashoffset 0.8s ease; }
+.jm-donut.strong .jm-value { stroke: #60a5fa; }
+.jm-donut.partial .jm-value { stroke: #a78bfa; }
+.jm-donut.weak .jm-value { stroke: #fbbf24; }
+.jm-donut-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.jm-donut-text strong { font-size: 1.6rem; line-height: 1.1; }
+.jm-donut-text span { font-size: 0.78rem; color: #8fa3c7; }
+.jm-chip { justify-self: start; padding: 3px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 800; color: #06122b; }
+.jm-chip.strong { background: #60a5fa; }
+.jm-chip.partial { background: #a78bfa; }
+.jm-chip.weak { background: #fbbf24; }
+.jm-split-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: #14223f; }
+.jm-split-bar .met { background: #60a5fa; }
+.jm-split-bar .miss { background: #fbbf24; }
+.jm-split-legend { display: flex; gap: 18px; margin-top: 6px; font-size: 0.85rem; color: #bccbe6; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.dot.met { background: #60a5fa; }
+.dot.miss { background: #fbbf24; }
+.jm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.jm h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 0.98rem; }
+.jm-tips { padding-top: 18px; border-top: 1px solid #1c2a4a; }
+
+/* ============ Dashboard: latest CV ============ */
+.latest-card { margin: 20px 0; }
+.latest-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: start; }
+.latest-score { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+.latest-score h3 { margin: 2px 0; }
+.latest-sub { margin-top: 24px; padding-top: 22px; border-top: 1px solid #1c2a4a; }
+.latest-sub h3 { margin-bottom: 14px; }
+
+/* ============ Print / Save as PDF (Review detail) ============ */
+.print-only {
+  display: none;
+}
+
+@media print {
+  .cwn,
+  footer,
+  .no-print,
+  .print-area .result-actions,
+  .print-area .back-link {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  html,
+  body,
+  .app {
+    background: #fff !important;
+  }
+  .print-area,
+  .print-area * {
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .print-area {
+    padding-top: 0 !important;
+  }
+  .print-area .card {
+    border: 1px solid #bbb !important;
+    break-inside: avoid;
+  }
+  .print-area .tags li {
+    border: 1px solid #999 !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .jm-cols, .latest-grid { grid-template-columns: 1fr; }
+  .cmp-grid {
+    grid-template-columns: 1fr;
+  }
+  .cmp-head {
+    flex-direction: column;
+    text-align: center;
+  }
+}

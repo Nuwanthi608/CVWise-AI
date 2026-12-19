@@ -1,0 +1,152 @@
+.cwn {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(4, 8, 20, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #14223f;
+}
+.cwn-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cwn-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #e8f0ff;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.cwn-logo-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #0f2146;
+  border: 1px solid #1e3a8a;
+  color: #60a5fa;
+}
+.cwn-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cwn-links > a:not(.cwn-btn) {
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #bccbe6;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+.cwn-links > a:not(.cwn-btn):hover {
+  color: #e8f0ff;
+  background: #0d1830;
+}
+.cwn-links > a.active {
+  color: #60a5fa;
+}
+.cwn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.cwn-btn:hover {
+  transform: translateY(-1px);
+}
+.cwn-btn-primary {
+  background: #1e40af;
+  color: #fff;
+  box-shadow: 0 8px 24px -10px rgba(59, 91, 219, 0.8);
+}
+.cwn-btn-ghost {
+  background: transparent;
+  color: #e8f0ff;
+  border-color: #233a66;
+}
+.cwn-btn-ghost:hover {
+  background: #0d1830;
+}
+.cwn-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 6px;
+  padding-left: 14px;
+  border-left: 1px solid #14223f;
+}
+.cwn-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f2146;
+  border: 1px solid #1e3a8a;
+  color: #60a5fa;
+  font-weight: 700;
+}
+.cwn-name {
+  color: #e8f0ff;
+  font-weight: 500;
+}
+.cwn-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #233a66;
+  background: transparent;
+  color: #e8f0ff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .cwn-toggle {
+    display: block;
+  }
+  .cwn-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 16px 24px 24px;
+    background: #040814;
+    border-bottom: 1px solid #14223f;
+  }
+  .cwn-links.open {
+    display: flex;
+  }
+  .cwn-user {
+    margin: 8px 0 0;
+    padding: 12px 0 0;
+    border-left: none;
+    border-top: 1px solid #14223f;
+  }
+  .cwn-user .cwn-btn {
+    margin-left: auto;
+  }
+}
