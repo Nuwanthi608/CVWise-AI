@@ -6,6 +6,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import { ErrorState, Loading } from "../components/States";
 import { deleteReview, errorMessage, getReview } from "../api";
 import { formatDateTime, scoreBand } from "../utils";
+import "../features.css";
 
 function Tags({ items, empty }) {
   if (!items.length) return <p className="muted">{empty}</p>;
@@ -62,6 +63,14 @@ function ReviewView({ id }) {
     }
   };
 
+  // Opens the print dialog. Choose "Save as PDF" as the destination to download the report.
+  const downloadPdf = () => {
+    const previousTitle = document.title;
+    document.title = `CVWise review - ${review?.candidate_name || "resume"}`;
+    window.print();
+    document.title = previousTitle;
+  };
+
   if (error) {
     return (
       <div className="container page">
@@ -75,7 +84,9 @@ function ReviewView({ id }) {
   const band = scoreBand(review.score);
 
   return (
-    <div className="container page">
+    <div className="container page print-area">
+      <div className="print-only">CVWise AI · Resume review report</div>
+
       <Link to="/history" className="back-link"><Icon name="back" size={16} /> Review history</Link>
 
       <div className="card result-hero">
@@ -89,6 +100,7 @@ function ReviewView({ id }) {
           </p>
         </div>
         <div className="result-actions">
+          <button className="btn btn-outline btn-sm" onClick={downloadPdf}><Icon name="file" size={16} /> Download PDF</button>
           <Link to="/review" className="btn btn-primary btn-sm"><Icon name="plus" size={16} /> New review</Link>
           <button className="btn btn-ghost-danger btn-sm" onClick={() => setConfirm(true)}><Icon name="trash" size={16} /> Delete</button>
         </div>

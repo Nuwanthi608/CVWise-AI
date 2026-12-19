@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
+import ScoreTrend from "../components/ScoreTrend";
 import { ErrorState, Loading } from "../components/States";
-import { errorMessage, getStats } from "../api";
+import { errorMessage, getStats, listReviews } from "../api";
 import { formatDate, scoreBand } from "../utils";
 
 export default function Dashboard() {
   const [stats, setStats] = useState(null);
+  const [trend, setTrend] = useState(null); // more reviews for the progress chart
   const [error, setError] = useState("");
 
   const [attempt, setAttempt] = useState(0);
@@ -16,6 +18,15 @@ export default function Dashboard() {
     getStats()
       .then((s) => !cancelled && setStats(s))
       .catch((e) => !cancelled && setError(errorMessage(e)));
+    return () => { cancelled = true; };
+  }, [attempt]);
+
+  // Loads up to 30 reviews for the chart. If this fails, the chart uses the recent activity list instead.
+  useEffect(() => {
+    let cancelled = false;
+    listReviews(1, 30)
+      .then((d) => !cancelled && setTrend(d.reviews))
+      .catch(() => !cancelled && setTrend(null));
     return () => { cancelled = true; };
   }, [attempt]);
 
@@ -42,7 +53,6 @@ export default function Dashboard() {
           <h1>Dashboard</h1>
           <p className="muted">Live numbers from your saved reviews.</p>
         </div>
-        <Link to="/review" className="btn btn-primary"><Icon name="plus" size={18} /> New review</Link>
       </div>
 
       <div className="grid grid-3">
@@ -93,13 +103,6 @@ export default function Dashboard() {
         </section>
 
         <div className="stack">
-          <section className="card quick">
-            <span className="icon-box"><Icon name="upload" /></span>
-            <h2>Quick resume upload</h2>
-            <p className="muted">Drop in a PDF or paste text and get a full AI review.</p>
-            <Link to="/review" className="btn btn-primary">Analyze a resume</Link>
-          </section>
-
           <section className="card">
             <h2>Score distribution</h2>
             {total === 0 ? (
@@ -117,6 +120,13 @@ export default function Dashboard() {
           </section>
         </div>
       </div>
+
+      <section className="card trend-card">
+        <div className="card-head">
+          <h2>Score progress</h2>
+        </div>
+        <ScoreTrend reviews={trend ?? recent} />
+      </section>
     </div>
   );
 }
