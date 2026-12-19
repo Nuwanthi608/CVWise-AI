@@ -15,14 +15,22 @@ async function extractTextFromPdf(buffer) {
     throw new AppError("The uploaded file is not a valid PDF.", 400);
   }
 
+  // pdf-parse 1.1.1 (old pdf.js inside) can fail with "bad XRef entry" on the first parse
+  // after the server starts, and the failed attempt also damages the buffer it was given.
+  // So every attempt gets a fresh copy, and a retry follows. A genuinely corrupted PDF
+  // fails every attempt and is rejected.
   let parsed;
-  try {
-    parsed = await pdfParse(buffer);
-  } catch (err) {
-    throw new AppError(
-      "Could not read this PDF. It may be corrupted or password-protected.",
-      422
-    );
+  for (let attempt = 1; attempt <= 3 && !parsed; attempt++) {
+    try {
+      parsed = await pdfParse(Buffer.from(buffer));
+    } catch (err) {
+      if (attempt === 3) {
+        throw new AppError(
+          "Could not read this PDF. It may be corrupted or password-protected.",
+          422
+        );
+      }
+    }
   }
 
   const text = cleanText(parsed.text);

@@ -50,7 +50,7 @@ const createReview = asyncHandler(async (req, res) => {
   // Real AI analysis. If this fails, nothing is saved and the user sees a clear error.
   const analysis = await analyzeResume(resumeText);
 
-   const review = await reviewService.createReview({
+  const review = await reviewService.createReview({
     candidateName: candidateName || analysis.candidateName,
     sourceType,
     originalFilename,
@@ -74,6 +74,12 @@ const listReviews = asyncHandler(async (req, res) => {
   res.json({ success: true, ...result });
 });
 
+// GET /api/reviews/stats
+const getStats = asyncHandler(async (req, res) => {
+  const stats = await reviewService.getStats();
+  res.json({ success: true, stats });
+});
+
 // GET /api/reviews/:id
 const getReview = asyncHandler(async (req, res) => {
   const review = await reviewService.getReviewById(req.reviewId);
@@ -86,4 +92,4 @@ const deleteReview = asyncHandler(async (req, res) => {
   res.json({ success: true, message: "Review deleted." });
 });
 
-module.exports = { createReview, listReviews, getReview, deleteReview };
+module.exports = { createReview, listReviews, getReview, deleteReview, getStats };

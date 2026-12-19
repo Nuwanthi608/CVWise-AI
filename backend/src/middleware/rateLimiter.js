@@ -1,10 +1,10 @@
-const rateLimit = require("express-rate-limit");
+const { rateLimit } = require("express-rate-limit");
 
 // Every review costs one AI call, so limit how often one client can submit.
-// Limit: 5 submissions per minute per IP address.
+// Default limit: 5 submissions per minute per IP address (change with RATE_LIMIT_MAX).
 const reviewLimiter = rateLimit({
   windowMs: 60 * 1000,
-  limit: 5,
+  limit: Number(process.env.RATE_LIMIT_MAX) || 5,
   standardHeaders: "draft-7",
   legacyHeaders: false,
   message: {

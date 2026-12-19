@@ -131,6 +131,13 @@ async function analyzeResume(resumeText) {
     if (response.status === 402) {
       throw new AppError("The AI usage quota has been used up.", 503);
     }
+    if (response.status === 404 || response.status === 400) {
+      const msg = String(errBody?.error?.message || "").toLowerCase();
+      if (msg.includes("model")) {
+        throw new AppError("The configured AI model is not valid. Check AI_MODEL in backend/.env.", 502);
+      }
+      throw new AppError("The AI service rejected the request. Please try again.", 502);
+    }
     if (response.status === 429) {
       throw new AppError("The AI service is busy or the rate limit was reached. Please try again shortly.", 429);
     }

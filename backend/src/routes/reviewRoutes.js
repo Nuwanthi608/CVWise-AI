@@ -8,7 +8,8 @@ const router = express.Router();
 
 router.post("/", reviewLimiter, uploadResume, controller.createReview);
 router.get("/", controller.listReviews);
+router.get("/stats", controller.getStats);
 router.get("/:id", validateId, controller.getReview);
 router.delete("/:id", validateId, controller.deleteReview);
 
-module.exports = router;
+module.exports = router; 
