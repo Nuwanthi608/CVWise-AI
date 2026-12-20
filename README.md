@@ -175,6 +175,6 @@ The app contains **no sample or hardcoded analysis**. Every score and every list
 - Scanned (image-only) PDFs have no extractable text and are rejected
 - A review can take 20 to 90 seconds because the model reasons before answering
 - Resumes are limited to 20,000 characters and PDFs to 5 MB
-- TODO_CONFIRM: describe how Login/Register works here (or remove the pages), and whether all reviews are visible to everyone
+- - Login and Register are a front-end demo only. Accounts are stored in the browser's localStorage, with no backend authentication and no users table, so this is not real security. Reviews are saved in one shared table and are visible to everyone who can open the app. Server-side authentication (hashed passwords and sessions or JWT) is not implemented.
 - The score is the AI's judgement and may vary slightly between runs
 - No automated test suite. Testing was manual

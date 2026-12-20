@@ -1,0 +1,2 @@
+cd D:\PROJECTS\CVWise-AI
+Set-Content -Path frontend\vercel.json -Value '{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }'

@@ -26,7 +26,10 @@ const pool = mysql.createPool({
   charset: "utf8mb4",
   connectTimeout: 10000,
 
-  allowPublicKeyRetrieval: true
+  allowPublicKeyRetrieval: true,
+
+  // Cloud MySQL (Aiven etc.) needs SSL. Set DB_SSL=true there. Local stays unchanged.
+  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : undefined
 });
 
 // Helper to check database connection
