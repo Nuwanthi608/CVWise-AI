@@ -14,3 +14,5 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 )
+// Global palette override: colors only; keep existing page layouts and functionality.
+import './palette.css'

@@ -1,7 +1,8 @@
+
 const mysql = require("mysql2/promise");
 require("dotenv").config();
 
-// Make sure the important settings exist before the server starts
+// Make sure important settings exist
 const required = ["DB_HOST", "DB_USER", "DB_NAME"];
 const missing = required.filter((name) => !process.env[name]);
 
@@ -17,14 +18,18 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME,
   port: Number(process.env.DB_PORT) || 3306,
+
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  charset: "utf8mb4",       // supports all characters (emoji, Sinhala, etc.) in resumes
-  connectTimeout: 10000     // give up after 10 seconds instead of hanging
+
+  charset: "utf8mb4",
+  connectTimeout: 10000,
+
+  allowPublicKeyRetrieval: true
 });
 
-// Helper to check the connection when the server starts
+// Helper to check database connection
 async function testConnection() {
   const connection = await pool.getConnection();
   await connection.ping();

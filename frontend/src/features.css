@@ -237,3 +237,9 @@
     text-align: center;
   }
 }
+
+/* Deep Space theme shared feature accents */
+.cmp-pick input{accent-color:#A78BFA}
+.cmp-bar{box-shadow:0 8px 30px #08061133}
+.trend-meta{color:#B8B2CA}.trend-meta strong{color:#F4F0FA}
+.trend-svg{filter:drop-shadow(0 0 4px #A78BFA22)}

@@ -94,6 +94,14 @@ button, input, textarea { font: inherit; color: inherit; }
 .hero-facts { display: flex; gap: 28px; margin-top: 44px; color: var(--text-soft); font-size: 0.92rem; flex-wrap: wrap; justify-content: center; }
 .hero-facts li { display: flex; align-items: center; gap: 8px; }
 .hero-facts .icon { color: var(--navy-400); }
+.hero {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)),
+    url("/images/ai-hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
 .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: rgba(15, 31, 74, 0.5); color: var(--navy-300); font-size: 0.84rem; font-weight: 600; }
 .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--navy-400); }
@@ -1259,3 +1267,676 @@ kbd {
     height: 60px;
   }
 }
+
+
+/* CVWise AI — Deep Space / Cyber Violet design system */
+:root{
+ --bg:#100D20;--bg-navy:#100D20;--surface:#1C1730;--surface-2:#211A38;
+ --border:rgba(167,139,250,.17);--border-strong:rgba(167,139,250,.38);
+ --navy-900:#241b3d;--navy-700:#8b5cf6;--navy-500:#A78BFA;--navy-400:#A78BFA;--navy-300:#c4b5fd;
+ --text:#F4F0FA;--text-soft:#B8B2CA;--text-mute:#827a9a;--danger:#fb7185;--warn:#fbbf24;
+ --mint:#A8F0D0;--radius:18px;--font:"Inter","Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body{background:radial-gradient(ellipse at 12% 0%,rgba(126,87,194,.13),transparent 38%),radial-gradient(ellipse at 92% 18%,rgba(168,240,208,.05),transparent 28%),#100D20;color:var(--text)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(rgba(196,181,253,.45) .6px,transparent .6px);background-size:28px 28px;z-index:-1}
+::selection{background:#A78BFA55;color:#fff}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.container{max-width:1180px}
+.page{padding-top:46px}
+.page-head h1,h1{letter-spacing:-.04em}
+.muted,.cw-sub,.cw-switch{color:var(--text-soft)}
+.card,.cw-auth-card,.state,.confirm-card,.modal-card{background:linear-gradient(145deg,rgba(33,26,56,.94),rgba(28,23,48,.92));border:1px solid var(--border);border-radius:20px;box-shadow:0 18px 60px #08061155,inset 0 1px #ffffff08;backdrop-filter:blur(14px)}
+.card{padding:25px;transition:border-color .22s,transform .22s,box-shadow .22s}
+.card:hover{border-color:rgba(167,139,250,.34);box-shadow:0 22px 64px #08061166}
+.grid{gap:20px}
+.btn,.cwl-btn,.cw-btn{border-radius:12px;transition:all .2s ease}
+.btn-primary,.cwl-btn-primary,.cw-btn{background:linear-gradient(125deg,#8B5CF6,#A78BFA 58%,#7C3AED);color:#fff;border-color:#a78bfa;box-shadow:0 8px 28px #8b5cf633}
+.btn-primary:hover,.cwl-btn-primary:hover,.cw-btn:hover{filter:brightness(1.1);box-shadow:0 10px 34px #8b5cf655;transform:translateY(-2px)}
+.btn-outline,.btn-ghost{background:#211A38;border-color:var(--border);color:var(--text)}
+.btn-outline:hover,.btn-ghost:hover{border-color:var(--navy-400);color:#d8ccff}
+.link{color:var(--mint)}
+.badge,.cwl-pill{background:#a78bfa18;border:1px solid #a78bfa44;color:#c4b5fd;border-radius:999px}
+.badge-good,.badge-high,.badge-excellent{background:#A8F0D015;color:var(--mint);border-color:#A8F0D044}
+input,textarea,select{background:#100D20!important;border:1px solid var(--border)!important;border-radius:12px!important;color:var(--text)!important}
+input::placeholder,textarea::placeholder{color:#827a9a}
+input:focus,textarea:focus,select:focus{border-color:#A78BFA!important;box-shadow:0 0 0 3px #A78BFA20!important}
+.cwn{background:#100D20cc!important;border-bottom:1px solid #A78BFA22!important;backdrop-filter:blur(18px)!important}
+.cwn-logo{color:#F4F0FA!important;font-weight:800;letter-spacing:-.04em}
+.cwn-logo-mark{background:linear-gradient(135deg,#8b5cf6,#A8F0D0)!important;color:#100D20!important;box-shadow:0 0 24px #a78bfa40}
+.cwn-links a{color:#B8B2CA}
+.cwn-links a:hover,.cwn-links a.active{color:#F4F0FA}
+.cwn-links a.active{background:#A78BFA16}
+.cwn-btn-primary{background:linear-gradient(125deg,#8B5CF6,#A78BFA)!important;color:white!important}
+.cwn-btn-ghost{border:1px solid var(--border)!important;color:var(--text)!important}
+.cwn-avatar{background:#A8F0D0!important;color:#100D20!important}
+.cwl{background:transparent!important;color:#F4F0FA!important}
+.cwl-hero{background:radial-gradient(ellipse 65% 70% at 70% 5%,#8b5cf633,transparent 65%),radial-gradient(ellipse 30% 40% at 12% 45%,#A8F0D011,transparent 70%)!important;padding:100px 0 90px!important}
+.cwl-hero-grid{gap:48px}
+.cwl-pill{background:#211A38;border-color:#A78BFA44;color:#c4b5fd}
+.cwl-pill i{background:var(--mint);box-shadow:0 0 14px var(--mint)}
+.cwl-hero h1 span{background:linear-gradient(90deg,#A78BFA,#A8F0D0);background-clip:text;-webkit-background-clip:text;color:transparent}
+.cwl-hero-text>p,.cwl-ticks{color:#B8B2CA}
+.cwl-ticks li::before{color:var(--mint)}
+.cwl-mock{background:linear-gradient(145deg,#211A38,#100D20)!important;border-color:#A78BFA55!important;box-shadow:0 28px 90px #8b5cf633!important}
+.cwl-mock-head{border-color:var(--border)!important}
+.cwl-mock-head span{background:#A78BFA55!important}
+.cwl-mock-head small,.cwl-ring small{color:#B8B2CA!important}
+.cwl-ring{background:conic-gradient(#A8F0D0 0 86%,#382c55 86% 100%)!important}
+.cwl-ring:after{background:#100D20!important}
+.cwl-mock-list .good{color:var(--mint)!important}
+.cwl-mock-list .bad{color:#c4b5fd!important}
+.cwl-bars{color:#B8B2CA}
+.cw-auth-wrap{background:radial-gradient(ellipse at 50% 20%,#8b5cf622,transparent 55%)}
+.cw-auth-card{box-shadow:0 28px 80px #08061166,0 0 45px #8b5cf610}
+.cw-auth-card label{color:#B8B2CA}
+.cw-auth-card input{background:#100D20!important}
+.cw-auth-card input:focus{border-color:#A78BFA!important;box-shadow:0 0 0 3px #A78BFA22!important}
+.cw-switch a{color:var(--mint)}
+.cw-err{color:#fb7185}
+.cw-alert{background:#fb718515;border-color:#fb718544;color:#fda4af}
+.score-ring-track,.jm-track{stroke:#382c55!important}
+.bd-track{background:#382c55!important}
+.bd-fill.high{background:var(--mint)!important}.bd-fill.mid{background:#A78BFA!important}.bd-fill.low{background:#fbbf24!important}
+.jm-donut.strong .jm-value{stroke:var(--mint)!important}.jm-donut.partial .jm-value{stroke:#A78BFA!important}
+.cmp-bar{background:#211A38;border-color:var(--border);color:var(--text-soft)}
+.cmp-delta.up strong,.trend-change.up{color:var(--mint)}
+.cmp-delta.down strong,.trend-change.down{color:#fb7185}
+.cmp-delta.same strong,.trend-change.same{color:#fbbf24}
+.tags li{background:#A78BFA12;border-color:#A78BFA30;color:#c4b5fd}
+.tags li.cmp-new{color:var(--mint);border-color:#A8F0D044}.tags li.cmp-lost{color:#fbbf24;border-color:#fbbf2444}
+.footer{border-top-color:var(--border)!important;color:var(--text-soft)}
+@media(max-width:760px){.cwl-hero{padding:62px 0!important}.cwl-hero-grid{grid-template-columns:1fr!important;gap:34px}.cwl-hero h1{font-size:clamp(2.4rem,11vw,3.6rem)}.cwl-mock-body{padding:18px;gap:16px}.card{padding:19px}.page{padding-top:30px}.cmp-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* ===== CVWISE AI PREMIUM HOMEPAGE UPGRADE ===== */
+
+/* Logo visibility */
+.cwn-logo,
+.cwn-logo span {
+  color: #1A1A1A !important;
+}
+
+.cwn-logo-mark {
+  background: #F7F4F1 !important;
+  color: #5C4033 !important;
+  border: 1px solid #E7E0DB;
+}
+
+/* Hero background */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+/* Soft futuristic AI background */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      circle at 75% 35%,
+      rgba(92, 64, 51, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 20% 70%,
+      rgba(230, 220, 210, 0.20),
+      transparent 40%
+    ),
+    #FFFFFF;
+}
+
+/* AI resume artwork */
+.hero-art {
+  position: absolute !important;
+  right: 0;
+  top: 0;
+  width: 58%;
+  height: 100%;
+  opacity: 0.18;
+  filter: blur(7px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keep text readable */
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero heading */
+.hero h1 {
+  color: #1A1A1A !important;
+}
+
+.hero h1 span {
+  color: #5C4033 !important;
+  background: none !important;
+  -webkit-text-fill-color: #5C4033 !important;
+}
+
+/* Premium buttons */
+.btn-primary {
+  background: #5C4033 !important;
+  color: #FFFFFF !important;
+  border-color: #5C4033 !important;
+}
+
+.btn-outline {
+  background: #FFFFFF !important;
+  color: #1A1A1A !important;
+  border-color: #5C4033 !important;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  transition: 0.25s ease;
+}
+
+/* Responsive hero */
+@media (max-width: 768px) {
+  .hero-art {
+    width: 100%;
+    opacity: 0.10;
+    filter: blur(10px);
+  }
+}
+
+
+/* ==========================================
+   CVWISE AI - PREMIUM LIGHT AI HOMEPAGE
+   White + Charcoal + Espresso Brown
+   ========================================== */
+
+.cv-premium-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffffff !important;
+  color: #1a1a1a;
+}
+
+/* Light futuristic AI background */
+.cv-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 35%,
+      rgba(92, 64, 51, 0.10),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 20% 75%,
+      rgba(235, 225, 215, 0.35),
+      transparent 50%
+    ),
+    linear-gradient(
+      120deg,
+      #ffffff 0%,
+      #faf8f6 50%,
+      #ffffff 100%
+    );
+}
+
+/* Existing AI illustration softened */
+.cv-hero-art {
+  position: relative;
+  opacity: 0.20;
+  filter: blur(5px);
+  transition:
+    opacity 0.5s ease,
+    filter 0.5s ease;
+}
+
+/* Heading */
+.cv-premium-hero h1 {
+  color: #1a1a1a !important;
+}
+
+.cv-premium-hero h1 .grad {
+  background: none !important;
+  color: #5c4033 !important;
+  -webkit-text-fill-color: #5c4033 !important;
+}
+
+/* Hero paragraph */
+.cv-premium-hero .lead {
+  color: #4a4a4a !important;
+}
+
+/* Premium CTA buttons */
+.cv-premium-hero .btn-primary {
+  background: #5c4033 !important;
+  border-color: #5c4033 !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 15px rgba(92, 64, 51, 0.12);
+}
+
+.cv-premium-hero .btn-outline {
+  background: #ffffff !important;
+  border: 1px solid #5c4033 !important;
+  color: #1a1a1a !important;
+}
+
+.cv-premium-hero .btn:hover {
+  transform: translateY(-2px);
+  transition: 0.25s ease;
+}
+
+/* Logo visibility */
+.cwn-logo,
+.cwn-logo span {
+  color: #1a1a1a !important;
+}
+
+.cwn-logo-mark {
+  color: #5c4033 !important;
+  background: #f7f4f1 !important;
+  border-color: #e7e0db !important;
+}
+
+/* Feature CTA */
+.cv-feature-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.cv-feature-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid #5c4033;
+  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cv-feature-cta .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(92, 64, 51, 0.10);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .cv-hero-bg {
+    background:
+      radial-gradient(
+        ellipse at 50% 35%,
+        rgba(92, 64, 51, 0.08),
+        transparent 60%
+      ),
+      #ffffff;
+  }
+
+  .cv-hero-art {
+    opacity: 0.12;
+    filter: blur(8px);
+  }
+
+  .cv-feature-cta {
+    margin-top: 25px;
+    padding: 0 12px;
+  }
+
+  .cv-feature-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cv-hero-art,
+  .cv-feature-cta .btn,
+  .cv-premium-hero .btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+
+/* =========================================
+   CVWISE AI — PREMIUM FUTURISTIC ESPRESSO
+   White + Charcoal + Muted Espresso
+   ========================================= */
+
+.cv-premium-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #ffffff !important;
+  color: #1a1a1a;
+}
+
+/* Elegant futuristic background */
+.cv-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 78% 40%,
+      rgba(92, 64, 51, 0.13),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 20% 85%,
+      rgba(180, 150, 130, 0.12),
+      transparent 40%
+    ),
+    linear-gradient(
+      120deg,
+      #ffffff,
+      #f7f4f1,
+      #ffffff
+    );
+}
+
+/* AI Illustration — visible and sharp */
+.cv-hero-art {
+  position: relative;
+  opacity: 1 !important;
+  filter: none !important;
+  z-index: 2;
+
+  transition: transform 0.4s ease;
+}
+
+.cv-hero-art:hover {
+  transform: translateY(-5px);
+}
+
+/* Heading */
+.cv-premium-hero h1 {
+  color: #1a1a1a !important;
+  letter-spacing: -1.5px;
+}
+
+.cv-premium-hero h1 .grad {
+  background: linear-gradient(
+    110deg,
+    #5c4033,
+    #8a6754,
+    #5c4033
+  ) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* Premium AI status */
+.cv-premium-hero .pill {
+  background: #f7f4f1 !important;
+  color: #5c4033 !important;
+  border: 1px solid rgba(92, 64, 51, 0.15);
+}
+
+.cv-premium-hero .dot {
+  background: #5c4033 !important;
+}
+
+/* Main button */
+.cv-premium-hero .btn-primary {
+  background: linear-gradient(
+    135deg,
+    #5c4033,
+    #765644
+  ) !important;
+
+  color: #ffffff !important;
+  border: 1px solid #5c4033 !important;
+
+  box-shadow:
+    0 6px 20px rgba(92, 64, 51, 0.16),
+    inset 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Secondary button */
+.cv-premium-hero .btn-outline {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #1a1a1a !important;
+  border: 1px solid #5c4033 !important;
+}
+
+/* Button hover */
+.cv-premium-hero .btn {
+  transition: all 0.25s ease;
+}
+
+.cv-premium-hero .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(92, 64, 51, 0.15);
+}
+
+/* Feature cards */
+#features .feature {
+  background: #ffffff;
+  border: 1px solid rgba(92, 64, 51, 0.12);
+  box-shadow: 0 8px 30px rgba(30, 20, 15, 0.04);
+  transition: all 0.3s ease;
+}
+
+#features .feature:hover {
+  transform: translateY(-6px);
+  border-color: rgba(92, 64, 51, 0.35);
+  box-shadow: 0 15px 35px rgba(92, 64, 51, 0.10);
+}
+
+/* Feature icons */
+#features .icon-box {
+  background: #f7f4f1;
+  color: #5c4033;
+  border: 1px solid rgba(92, 64, 51, 0.10);
+}
+
+/* How it works */
+#how-it-works .step {
+  background: #ffffff;
+  border: 1px solid rgba(92, 64, 51, 0.12);
+  box-shadow: 0 8px 25px rgba(30, 20, 15, 0.04);
+  border-radius: 16px;
+}
+
+/* Step number */
+#how-it-works .step-num {
+  background: linear-gradient(135deg, #5c4033, #80604b);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(92, 64, 51, 0.15);
+}
+
+/* Benefits */
+#benefits .tick {
+  background: #f7f4f1;
+  color: #5c4033;
+}
+
+/* Feature CTA */
+.cv-feature-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.cv-feature-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #ffffff;
+  color: #5c4033;
+  border: 1px solid #5c4033;
+  border-radius: 12px;
+
+  transition: all 0.3s ease;
+}
+
+.cv-feature-cta .btn:hover {
+  background: #5c4033;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(92, 64, 51, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cv-premium-hero h1 {
+    letter-spacing: -0.7px;
+  }
+
+  .cv-hero-art {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .cv-feature-cta {
+    padding: 0 12px;
+  }
+
+  .cv-feature-cta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cv-hero-art,
+  #features .feature,
+  .cv-premium-hero .btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+.hero {
+  background-image: url("/images/ai-hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.82);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* CVWise AI Home Page Background Image */
+
+.hero {
+  position: relative;
+  background-image: url("/images/ai-hero-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: #ffffff;
+}
+
+/* Light overlay for readability */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.72);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Keep hero content above background */
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Remove blur from illustration */
+.hero-art {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* ======================================================
+   FINAL HOMEPAGE JPG BACKGROUND FIX
+   Original CSS above is preserved exactly; this block
+   only fixes the homepage hero background layering.
+   Image file: frontend/public/images/ai-hero-bg.jpg
+   ====================================================== */
+.hero {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #fff !important;
+  background-image: url("/images/ai-hero-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Soft white tint so hero copy remains readable, without hiding image */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.38) !important;
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+.hero .container,
+.hero-grid,
+.hero-text,
+.hero-art {
+  position: relative;
+  z-index: 1;
+}
+
+/* Do not fade or blur the existing HeroArt illustration */
+.hero-art {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.hero {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.82) 45%,
+      rgba(255, 255, 255, 0.15) 100%
+    ),
+    url("/images/ai-hero-bg.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+

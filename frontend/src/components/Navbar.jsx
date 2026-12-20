@@ -68,7 +68,7 @@ export default function Navbar() {
               <Link to="/#features" onClick={close}>
                 Features
               </Link>
-              <Link to="/#how" onClick={close}>
+              <Link to="/#how-it-works" onClick={close}>
                 How it works
               </Link>
               <Link to="/#faq" onClick={close}>
